@@ -8,90 +8,45 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    >
 </head>
 
 <body>
 
-    <!-- =========================================================
-         ARCHIVE BOOT SCREEN
-    ========================================================== -->
+    <!-- CRT EFFECT -->
+    <div class="scanlines"></div>
 
-    <section id="boot-screen" class="boot-screen">
+    <!-- ========================= -->
+    <!-- TERMINAL BOOT SCREEN -->
+    <!-- ========================= -->
 
-        <div class="boot-container">
+    <section id="boot-screen">
 
-            <div class="boot-logo">
-                <div class="logo-ring">
-                    <span>SCP</span>
-                </div>
+        <div class="terminal">
+
+            <div class="terminal-header">
+                FOUNDATION SECURE INFORMATION SYSTEM
             </div>
 
-            <div class="boot-label">
-                FOUNDATION ARCHIVAL NETWORK
+            <div id="terminal-output"></div>
+
+            <div class="terminal-cursor">
+                _
             </div>
 
-            <h1>RAISA TERMINAL</h1>
-
-            <div class="boot-status">
-
-                <div class="status-line">
-                    <span id="status-1">INITIALIZING ARCHIVAL NODE...</span>
-                    <span class="status-value">WAIT</span>
-                </div>
-
-                <div class="status-line">
-                    <span id="status-2">ESTABLISHING SECURE CONNECTION...</span>
-                    <span class="status-value">WAIT</span>
-                </div>
-
-                <div class="status-line">
-                    <span id="status-3">VERIFYING ARCHIVAL INTEGRITY...</span>
-                    <span class="status-value">WAIT</span>
-                </div>
-
-                <div class="status-line">
-                    <span id="status-4">VERIFYING CLEARANCE...</span>
-                    <span class="status-value">WAIT</span>
-                </div>
-
-                <div class="status-line">
-                    <span id="status-5">PERSONNEL ARCHIVE LOCATED...</span>
-                    <span class="status-value">WAIT</span>
-                </div>
-
-            </div>
-
-            <div class="progress-container">
-                <div id="progress-bar"></div>
-            </div>
-
-            <div id="connection-status" class="connection-status">
-                CONNECTING
-            </div>
-
-            <button id="enter-button" class="enter-button">
-                ENTER ARCHIVE
-            </button>
-
-        </div>
-
-        <div class="boot-footer">
-            RAISA // RECORDS AND INFORMATION SECURITY ADMINISTRATION
-            <span>ARCHIVAL NODE: RAISA-██-65</span>
         </div>
 
     </section>
 
 
-    <!-- =========================================================
-         MAIN ARCHIVE
-    ========================================================== -->
+    <!-- ========================= -->
+    <!-- MAIN APPLICATION -->
+    <!-- ========================= -->
 
-    <main id="archive" class="archive hidden">
+    <main id="application">
 
         <!-- HEADER -->
 
@@ -99,25 +54,44 @@
 
             <div class="header-brand">
 
-                <div class="mini-logo">
-                    SCP
+                <div class="logo-box">
+                    <div class="logo-symbol">SCP</div>
                 </div>
 
-                <div>
+                <div class="brand-text">
+
                     <div class="brand-title">
-                        FOUNDATION ARCHIVAL NETWORK
+                        RAISA
                     </div>
 
                     <div class="brand-subtitle">
-                        RECORDS AND INFORMATION SECURITY ADMINISTRATION
+                        RECORDS & INFORMATION SECURITY ADMINISTRATION
                     </div>
+
                 </div>
 
             </div>
 
-            <div class="header-meta">
-                <span>NODE: RAISA-██-65</span>
-                <span>STATUS: <b>CONNECTED</b></span>
+
+            <div class="system-status">
+
+                <div>
+                    SYSTEM STATUS:
+                    <span class="status-online">
+                        ONLINE
+                    </span>
+                </div>
+
+                <div>
+                    NETWORK:
+                    FOUNDATION SECURE
+                </div>
+
+                <div>
+                    TERMINAL:
+                    RAISA-65-0047
+                </div>
+
             </div>
 
         </header>
@@ -127,62 +101,135 @@
 
         <nav class="navigation">
 
-            <button class="nav-button active" data-section="overview">
-                OVERVIEW
+            <button class="nav-button active" data-page="home">
+                ARCHIVE
             </button>
 
-            <button class="nav-button" data-section="history">
-                HISTORY
+            <button class="nav-button" data-page="personnel">
+                PERSONNEL
             </button>
 
-            <button class="nav-button" data-section="positions">
-                POSITIONS
+            <button class="nav-button" data-page="service">
+                SERVICE HISTORY
             </button>
 
-            <button class="nav-button" data-section="incidents">
-                INCIDENTS
-            </button>
-
-            <button class="nav-button" data-section="documents">
+            <button class="nav-button" data-page="documents">
                 DOCUMENTS
             </button>
 
-            <button class="nav-button" data-section="classified">
+            <button class="nav-button" data-page="classified">
                 CLASSIFIED
             </button>
 
         </nav>
 
 
-        <!-- =====================================================
-             CONTENT
-        ====================================================== -->
+        <!-- CONTENT -->
 
-        <div class="content">
+        <div class="content-wrapper">
 
 
-            <!-- OVERVIEW -->
+            <!-- ========================= -->
+            <!-- HOME -->
+            <!-- ========================= -->
 
-            <section id="overview" class="page-section active-section">
+            <section class="page active-page" id="home">
 
-                <div class="section-heading">
+                <div class="classification-banner">
+                    FOUNDATION INTERNAL ARCHIVE //
+                    PERSONNEL INFORMATION SYSTEM
+                </div>
 
-                    <div>
-                        <span class="eyebrow">
-                            PERSONNEL ARCHIVE
-                        </span>
 
-                        <h2>
-                            LEE "CABOOSE" CONTRERAS
-                        </h2>
+                <div class="hero">
 
-                        <p>
-                            Foundation Personnel Record
-                        </p>
+                    <div class="hero-label">
+                        SECURE ARCHIVE TERMINAL
                     </div>
 
-                    <div class="classification">
-                        LEVEL 4
+                    <h1>
+                        PERSONNEL RECORDS
+                    </h1>
+
+                    <p>
+                        Foundation personnel records and associated
+                        historical documentation.
+                    </p>
+
+                    <div class="hero-divider"></div>
+
+                    <div class="terminal-info">
+
+                        <div>
+                            ACCESS LEVEL:
+                            <span class="redacted">
+                                LEVEL ███
+                            </span>
+                        </div>
+
+                        <div>
+                            ARCHIVE STATUS:
+                            <span class="status-online">
+                                OPERATIONAL
+                            </span>
+                        </div>
+
+                        <div>
+                            LAST SYNCHRONIZATION:
+                            09 AUG 2026 // 18:42
+                        </div>
+
+                    </div>
+
+                    <button class="access-button" data-page="personnel">
+                        ACCESS PERSONNEL ARCHIVE
+                    </button>
+
+                </div>
+
+
+                <div class="notice-box">
+
+                    <div class="notice-title">
+                        RAISA NOTICE
+                    </div>
+
+                    <p>
+                        Unauthorized access, reproduction, distribution,
+                        or modification of Foundation personnel records
+                        is strictly prohibited.
+                    </p>
+
+                    <p>
+                        All access attempts are logged and retained
+                        indefinitely.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================= -->
+            <!-- PERSONNEL -->
+            <!-- ========================= -->
+
+            <section class="page" id="personnel">
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="small-label">
+                            DATABASE // PERSONNEL
+                        </span>
+
+                        <h1>
+                            PERSONNEL ARCHIVE
+                        </h1>
+                    </div>
+
+                    <div class="record-count">
+                        RECORDS FOUND: 01
                     </div>
 
                 </div>
@@ -190,162 +237,104 @@
 
                 <div class="personnel-grid">
 
-                    <div class="portrait-card">
+                    <article class="personnel-card">
 
-                        <!-- Replace this later with your character image -->
+                        <div class="card-top">
 
-                        <div class="portrait-placeholder">
-                            <span>PERSONNEL IMAGE</span>
-                            <small>IMAGE REF: ██-██-██</small>
-                        </div>
+                            <div class="personnel-photo">
 
-                        <div class="image-caption">
-                            <span>FIG. 01</span>
-                            <span>ARCHIVAL PERSONNEL PHOTOGRAPH</span>
-                        </div>
+                                <div class="photo-placeholder">
+                                    PHOTO
+                                </div>
 
-                    </div>
-
-
-                    <div class="personnel-information">
-
-                        <div class="record-status">
-                            <span class="status-dot"></span>
-                            ACTIVE PERSONNEL
-                        </div>
-
-                        <div class="information-grid">
-
-                            <div class="info-item">
-                                <label>DESIGNATION</label>
-                                <strong>LEE "CABOOSE" CONTRERAS</strong>
                             </div>
 
-                            <div class="info-item">
-                                <label>CLEARANCE</label>
-                                <strong>LEVEL 4</strong>
-                            </div>
+                            <div class="personnel-basic">
 
-                            <div class="info-item">
-                                <label>CURRENT DEPARTMENT</label>
-                                <strong>DEPARTMENT OF EXTERNAL AFFAIRS</strong>
-                            </div>
+                                <span class="small-label">
+                                    PERSONNEL FILE
+                                </span>
 
-                            <div class="info-item">
-                                <label>CURRENT POSITION</label>
-                                <strong>DIRECTOR</strong>
-                            </div>
+                                <h2>
+                                    CONTRERAS, LEE
+                                </h2>
 
-                            <div class="info-item">
-                                <label>PERSONNEL STATUS</label>
-                                <strong>ACTIVE</strong>
-                            </div>
+                                <div class="codename">
+                                    "CABOOSE"
+                                </div>
 
-                            <div class="info-item">
-                                <label>ARCHIVE STATUS</label>
-                                <strong>OPEN</strong>
+                                <div class="status-tag">
+                                    ACTIVE
+                                </div>
+
                             </div>
 
                         </div>
 
 
-                        <div class="summary">
+                        <div class="card-data">
 
-                            <h3>PERSONNEL SUMMARY</h3>
+                            <div>
+                                <span>
+                                    AFFILIATION
+                                </span>
 
-                            <p>
-                                This record contains the authorized archival
-                                history and operational record of the above
-                                personnel.
-                            </p>
+                                FOUNDATION
+                            </div>
 
-                            <p>
-                                Portions of this record may be unavailable
-                                depending upon the clearance level of the
-                                accessing individual.
-                            </p>
+                            <div>
+                                <span>
+                                    CLEARANCE
+                                </span>
 
-                        </div>
+                                <b class="redacted">
+                                    LEVEL ████
+                                </b>
+                            </div>
 
+                            <div>
+                                <span>
+                                    PRIMARY DEPARTMENT
+                                </span>
 
-                        <div class="redaction-example">
-
-                            <span>
-                                Previous assignments include
-                            </span>
-
-                            <span class="redacted">
-                                MTF OMEGA-1
-                            </span>
-
-                            <span>
-                                and
-                            </span>
-
-                            <span class="redacted">
-                                ███████████████
-                            </span>
+                                DEPARTMENT OF EXTERNAL AFFAIRS
+                            </div>
 
                         </div>
 
-                    </div>
 
-                </div>
+                        <button
+                            class="open-record"
+                            data-page="record"
+                        >
+                            OPEN PERSONNEL FILE
+                        </button>
 
-
-                <!-- QUICK ARCHIVE -->
-
-                <div class="quick-grid">
-
-                    <button class="quick-card" data-section-target="history">
-                        <span class="quick-number">01</span>
-                        <strong>PERSONNEL HISTORY</strong>
-                        <small>Chronological archival record</small>
-                    </button>
-
-                    <button class="quick-card" data-section-target="positions">
-                        <span class="quick-number">02</span>
-                        <strong>POSITION HISTORY</strong>
-                        <small>Recorded assignments</small>
-                    </button>
-
-                    <button class="quick-card" data-section-target="incidents">
-                        <span class="quick-number">03</span>
-                        <strong>INCIDENT ARCHIVE</strong>
-                        <small>Associated operational records</small>
-                    </button>
-
-                    <button class="quick-card" data-section-target="documents">
-                        <span class="quick-number">04</span>
-                        <strong>DOCUMENT ARCHIVE</strong>
-                        <small>Associated documentation</small>
-                    </button>
+                    </article>
 
                 </div>
 
             </section>
 
 
-            <!-- HISTORY -->
+            <!-- ========================= -->
+            <!-- SERVICE HISTORY -->
+            <!-- ========================= -->
 
-            <section id="history" class="page-section">
+            <section class="page" id="service">
 
-                <div class="section-heading">
+                <div class="page-heading">
 
                     <div>
-                        <span class="eyebrow">
-                            ARCHIVAL TIMELINE
+
+                        <span class="small-label">
+                            DATABASE // SERVICE
                         </span>
 
-                        <h2>PERSONNEL HISTORY</h2>
+                        <h1>
+                            SERVICE HISTORY
+                        </h1>
 
-                        <p>
-                            Chronological record of documented assignments.
-                        </p>
-                    </div>
-
-                    <div class="classification">
-                        LEVEL 3+
                     </div>
 
                 </div>
@@ -356,24 +345,20 @@
                     <div class="timeline-entry">
 
                         <div class="timeline-date">
-                            2024
+                            █████ 2026
                         </div>
 
-                        <div class="timeline-marker"></div>
+                        <div class="timeline-line"></div>
 
-                        <div class="timeline-card">
+                        <div class="timeline-content">
 
-                            <span class="timeline-classification">
-                                PERSONNEL RECORD
-                            </span>
-
-                            <h3>
-                                INITIAL FOUNDATION SERVICE
-                            </h3>
+                            <h2>
+                                DEPARTMENT OF EXTERNAL AFFAIRS
+                            </h2>
 
                             <p>
-                                Initial Foundation service recorded.
-                                Additional information has been restricted.
+                                Current assignment. Personnel presently
+                                holds a Directorate-level position.
                             </p>
 
                         </div>
@@ -384,24 +369,21 @@
                     <div class="timeline-entry">
 
                         <div class="timeline-date">
-                            2025
+                            █████ 2025
                         </div>
 
-                        <div class="timeline-marker"></div>
+                        <div class="timeline-line"></div>
 
-                        <div class="timeline-card">
+                        <div class="timeline-content">
 
-                            <span class="timeline-classification">
-                                OPERATIONAL
-                            </span>
-
-                            <h3>
-                                DEPARTMENTAL ASSIGNMENT
-                            </h3>
+                            <h2>
+                                MTF OMEGA-1
+                            </h2>
 
                             <p>
-                                Personnel transferred into an operational
-                                capacity.
+                                Assignment to Mobile Task Force Omega-1.
+                                Further operational information is
+                                restricted.
                             </p>
 
                         </div>
@@ -412,55 +394,21 @@
                     <div class="timeline-entry">
 
                         <div class="timeline-date">
-                            2026
+                            █████ 2025
                         </div>
 
-                        <div class="timeline-marker"></div>
+                        <div class="timeline-line"></div>
 
-                        <div class="timeline-card">
+                        <div class="timeline-content">
 
-                            <span class="timeline-classification">
-                                CURRENT
-                            </span>
-
-                            <h3>
-                                DIRECTOR — DEA
-                            </h3>
+                            <h2>
+                                FOUNDATION SERVICE
+                            </h2>
 
                             <p>
-                                Current assignment within the Department of
-                                External Affairs.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="timeline-entry classified-entry">
-
-                        <div class="timeline-date">
-                            ██/██
-                        </div>
-
-                        <div class="timeline-marker"></div>
-
-                        <div class="timeline-card">
-
-                            <span class="timeline-classification">
-                                CLASSIFIED
-                            </span>
-
-                            <h3>
-                                <span class="redacted-text">
-                                    ███████████████
-                                </span>
-                            </h3>
-
-                            <p>
-                                <span class="redacted-text">
-                                    ████████████████████████████████████
-                                </span>
+                                Previous assignments and departmental
+                                service retained within restricted
+                                personnel records.
                             </p>
 
                         </div>
@@ -472,233 +420,115 @@
             </section>
 
 
-            <!-- POSITIONS -->
-
-            <section id="positions" class="page-section">
-
-                <div class="section-heading">
-
-                    <div>
-                        <span class="eyebrow">
-                            ASSIGNMENT RECORD
-                        </span>
-
-                        <h2>POSITION HISTORY</h2>
-
-                        <p>
-                            Recorded Foundation appointments.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="position-list">
-
-                    <div class="position-card">
-
-                        <span>01</span>
-
-                        <div>
-                            <small>DEPARTMENT OF EXTERNAL AFFAIRS</small>
-                            <h3>DIRECTOR</h3>
-                        </div>
-
-                        <strong>CURRENT</strong>
-
-                    </div>
-
-
-                    <div class="position-card">
-
-                        <span>02</span>
-
-                        <div>
-                            <small>DEPARTMENT OF EXTERNAL AFFAIRS</small>
-                            <h3>DEPARTMENT MANAGER</h3>
-                        </div>
-
-                        <strong>FORMER</strong>
-
-                    </div>
-
-
-                    <div class="position-card">
-
-                        <span>03</span>
-
-                        <div>
-                            <small>DEPARTMENT OF EXTERNAL AFFAIRS</small>
-                            <h3>SPECIAL AGENT</h3>
-                        </div>
-
-                        <strong>FORMER</strong>
-
-                    </div>
-
-
-                    <div class="position-card">
-
-                        <span>04</span>
-
-                        <div>
-                            <small>FOUNDATION COMMAND</small>
-                            <h3>
-                                <span class="redacted-text">
-                                    ███████████
-                                </span>
-                            </h3>
-                        </div>
-
-                        <strong>RESTRICTED</strong>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- INCIDENTS -->
-
-            <section id="incidents" class="page-section">
-
-                <div class="section-heading">
-
-                    <div>
-                        <span class="eyebrow">
-                            OPERATIONAL ARCHIVE
-                        </span>
-
-                        <h2>INCIDENTS</h2>
-
-                        <p>
-                            Recorded incidents associated with this personnel file.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="empty-archive">
-
-                    <div class="archive-icon">
-                        +
-                    </div>
-
-                    <h3>NO PUBLIC RECORDS</h3>
-
-                    <p>
-                        Additional incident records may exist within restricted
-                        archival systems.
-                    </p>
-
-                </div>
-
-            </section>
-
-
+            <!-- ========================= -->
             <!-- DOCUMENTS -->
+            <!-- ========================= -->
 
-            <section id="documents" class="page-section">
+            <section class="page" id="documents">
 
-                <div class="section-heading">
+                <div class="page-heading">
 
                     <div>
-                        <span class="eyebrow">
-                            RECORDS ARCHIVE
+
+                        <span class="small-label">
+                            ARCHIVE // DOCUMENTS
                         </span>
 
-                        <h2>DOCUMENTS</h2>
+                        <h1>
+                            DOCUMENT REPOSITORY
+                        </h1>
 
-                        <p>
-                            Authorized documents associated with this record.
-                        </p>
                     </div>
 
                 </div>
 
 
-                <div class="document-grid">
+                <div class="document-list">
 
-                    <article class="document-card">
-
-                        <div class="document-icon">
-                            DOC
-                        </div>
-
-                        <div>
-
-                            <small>DEA-FILE-001</small>
-
-                            <h3>
-                                Personnel Record
-                            </h3>
-
-                            <p>
-                                Foundation personnel documentation.
-                            </p>
-
-                        </div>
-
-                        <button>
-                            OPEN
-                        </button>
-
-                    </article>
-
-
-                    <article class="document-card">
+                    <article class="document">
 
                         <div class="document-icon">
                             DOC
                         </div>
 
-                        <div>
+                        <div class="document-information">
 
-                            <small>DEA-FILE-002</small>
-
-                            <h3>
-                                Assignment History
-                            </h3>
+                            <h2>
+                                PERSONNEL EVALUATION
+                            </h2>
 
                             <p>
-                                Historical position documentation.
+                                Administrative assessment of personnel
+                                performance and conduct.
                             </p>
+
+                            <span>
+                                FILE NO. RAISA-0047-01
+                            </span>
 
                         </div>
 
                         <button>
-                            OPEN
+                            VIEW
                         </button>
 
                     </article>
 
 
-                    <article class="document-card classified-document">
+                    <article class="document">
 
                         <div class="document-icon">
-                            ///
+                            RPT
                         </div>
 
-                        <div>
+                        <div class="document-information">
 
-                            <small>DEA-FILE-███</small>
-
-                            <h3>
-                                <span class="redacted-text">
-                                    ███████████████
-                                </span>
-                            </h3>
+                            <h2>
+                                OPERATIONAL REPORT
+                            </h2>
 
                             <p>
-                                Clearance insufficient.
+                                Operational activity report.
+                                Portions of this document remain classified.
                             </p>
+
+                            <span>
+                                FILE NO. RAISA-0047-02
+                            </span>
 
                         </div>
 
                         <button>
-                            LOCKED
+                            VIEW
+                        </button>
+
+                    </article>
+
+
+                    <article class="document classified-document">
+
+                        <div class="document-icon">
+                            ███
+                        </div>
+
+                        <div class="document-information">
+
+                            <h2>
+                                █████████████████
+                            </h2>
+
+                            <p>
+                                ACCESS RESTRICTED.
+                            </p>
+
+                            <span>
+                                CLEARANCE REQUIRED
+                            </span>
+
+                        </div>
+
+                        <button disabled>
+                            DENIED
                         </button>
 
                     </article>
@@ -708,79 +538,295 @@
             </section>
 
 
+            <!-- ========================= -->
             <!-- CLASSIFIED -->
+            <!-- ========================= -->
 
-            <section id="classified" class="page-section">
+            <section class="page" id="classified">
 
-                <div class="section-heading">
+                <div class="classified-warning">
 
-                    <div>
-                        <span class="eyebrow">
-                            RESTRICTED ARCHIVE
-                        </span>
-
-                        <h2>CLASSIFIED MATERIAL</h2>
-
-                        <p>
-                            Access to this section is restricted.
-                        </p>
+                    <div class="warning-symbol">
+                        !
                     </div>
 
-                    <div class="classification danger">
-                        LEVEL 5
+                    <div>
+
+                        <h1>
+                            ACCESS RESTRICTED
+                        </h1>
+
+                        <p>
+                            The requested archive contains information
+                            exceeding the authorization level assigned
+                            to this terminal.
+                        </p>
+
                     </div>
 
                 </div>
 
 
-                <div class="classified-panel">
+                <div class="redacted-file">
 
-                    <div class="lock-symbol">
-                        ◈
+                    <div class="file-header">
+
+                        FOUNDATION
+                        // RAISA
+                        // CLASSIFIED
+
                     </div>
-
-                    <h3>
-                        ARCHIVAL ACCESS RESTRICTED
-                    </h3>
 
                     <p>
-                        The requested information is not available under the
-                        current clearance authorization.
+                        SUBJECT:
+                        <span class="black-bar">
+                            █████████████████████
+                        </span>
                     </p>
 
-                    <div class="classified-line">
-                        AUTHORIZATION: <span>DENIED</span>
+                    <p>
+                        ORIGIN:
+                        <span class="black-bar">
+                            ███████████████
+                        </span>
+                    </p>
+
+                    <p>
+                        INCIDENT:
+                        <span class="black-bar">
+                            █████████████████████████████
+                        </span>
+                    </p>
+
+                    <p>
+                        OUTCOME:
+                        <span class="black-bar">
+                            █████████████████
+                        </span>
+                    </p>
+
+                    <div class="classification-stamp">
+                        LEVEL 4 // RESTRICTED
                     </div>
 
                 </div>
 
             </section>
 
+
+            <!-- ========================= -->
+            <!-- RECORD -->
+            <!-- ========================= -->
+
+            <section class="page" id="record">
+
+                <div class="record-header">
+
+                    <div>
+
+                        <span class="small-label">
+                            PERSONNEL FILE // RAISA-0047
+                        </span>
+
+                        <h1>
+                            LEE "CABOOSE" CONTRERAS
+                        </h1>
+
+                        <p>
+                            FOUNDATION PERSONNEL
+                        </p>
+
+                    </div>
+
+                    <div class="record-status">
+                        ACTIVE
+                    </div>
+
+                </div>
+
+
+                <div class="record-grid">
+
+
+                    <aside class="record-sidebar">
+
+                        <div class="record-photo">
+                            PERSONNEL
+                            PHOTO
+                        </div>
+
+                        <div class="sidebar-entry">
+
+                            <span>
+                                STATUS
+                            </span>
+
+                            ACTIVE
+
+                        </div>
+
+                        <div class="sidebar-entry">
+
+                            <span>
+                                CLEARANCE
+                            </span>
+
+                            █████
+
+                        </div>
+
+                        <div class="sidebar-entry">
+
+                            <span>
+                                RECORD CREATED
+                            </span>
+
+                            ████
+
+                        </div>
+
+                    </aside>
+
+
+                    <article class="personnel-file">
+
+                        <div class="file-section">
+
+                            <h2>
+                                GENERAL INFORMATION
+                            </h2>
+
+                            <p>
+                                Lee Contreras is a Foundation-affiliated
+                                personnel member with a documented history
+                                of service across multiple departments
+                                and operational positions.
+                            </p>
+
+                            <p>
+                                Additional information concerning
+                                previous assignments has been restricted
+                                by RAISA.
+                            </p>
+
+                        </div>
+
+
+                        <div class="file-section">
+
+                            <h2>
+                                CURRENT ASSIGNMENT
+                            </h2>
+
+                            <table>
+
+                                <tr>
+                                    <td>DEPARTMENT</td>
+                                    <td>
+                                        DEPARTMENT OF EXTERNAL AFFAIRS
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>POSITION</td>
+                                    <td>
+                                        DIRECTOR
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>STATUS</td>
+                                    <td>
+                                        ACTIVE
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+
+                        <div class="file-section">
+
+                            <h2>
+                                PRIOR SERVICE
+                            </h2>
+
+                            <ul class="service-list">
+
+                                <li>
+                                    Site Administration
+                                </li>
+
+                                <li>
+                                    Department of External Affairs
+                                </li>
+
+                                <li>
+                                    Mobile Task Force Omega-1
+                                </li>
+
+                                <li>
+                                    <span class="redacted">
+                                        █████████████████
+                                    </span>
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <div class="file-section">
+
+                            <h2>
+                                RAISA REMARK
+                            </h2>
+
+                            <div class="remark">
+
+                                <strong>
+                                    INTERNAL NOTE
+                                </strong>
+
+                                <p>
+                                    Portions of this personnel record
+                                    have been removed from public
+                                    Foundation archives.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
 
         </div>
 
 
         <!-- FOOTER -->
 
-        <footer class="site-footer">
+        <footer>
 
             <div>
-                RAISA // RECORDS AND INFORMATION SECURITY ADMINISTRATION
+                FOUNDATION SECURE INFORMATION SYSTEM
             </div>
 
             <div>
-                FOUNDATION ARCHIVAL NETWORK
+                RAISA // PERSONNEL ARCHIVE
             </div>
 
             <div>
-                <span class="footer-status"></span>
-                SECURE CONNECTION
+                © FOUNDATION DATABASE
             </div>
 
         </footer>
 
     </main>
-
 
     <script src="script.js"></script>
 
