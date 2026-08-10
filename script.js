@@ -1,206 +1,181 @@
-/* ============================================================
-   RAISA ARCHIVE
-   JAVASCRIPT
-============================================================ */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const bootScreen = document.getElementById("boot-screen");
-    const archive = document.getElementById("archive");
-
-    const progressBar = document.getElementById("progress-bar");
-    const connectionStatus = document.getElementById("connection-status");
-    const enterButton = document.getElementById("enter-button");
-
-    const statusLines = [
-        document.getElementById("status-1"),
-        document.getElementById("status-2"),
-        document.getElementById("status-3"),
-        document.getElementById("status-4"),
-        document.getElementById("status-5")
-    ];
-
-    let progress = 0;
+/* ========================================= */
+/* RAISA ARCHIVE SYSTEM */
+/* ========================================= */
 
 
-    /* ========================================================
-       BOOT SEQUENCE
-    ======================================================== */
+/* ========================= */
+/* TERMINAL BOOT */
+/* ========================= */
 
-    const bootSequence = setInterval(() => {
-
-        progress += Math.random() * 8;
-
-        if (progress >= 100) {
-            progress = 100;
-
-            clearInterval(bootSequence);
-
-            completeBoot();
-        }
-
-        progressBar.style.width = `${progress}%`;
-
-        updateStatusLines(progress);
-
-    }, 180);
+const bootScreen = document.getElementById("boot-screen");
+const application = document.getElementById("application");
+const terminalOutput = document.getElementById("terminal-output");
 
 
-    function updateStatusLines(progress) {
+const bootMessages = [
 
-        const thresholds = [15, 35, 55, 75, 92];
+    "INITIALIZING FOUNDATION SECURE INFORMATION SYSTEM...",
+    "LOADING RAISA ARCHIVE MODULE.................... OK",
+    "VERIFYING DATABASE INTEGRITY..................... OK",
+    "CONNECTING TO FOUNDATION NETWORK................. OK",
+    "VERIFYING TERMINAL AUTHORIZATION................. OK",
+    "LOADING PERSONNEL DATABASE........................ OK",
+    "LOADING CLASSIFICATION PROTOCOLS.................. OK",
+    "LOADING ARCHIVE INDEX............................. OK",
+    "",
+    "TERMINAL AUTHORIZATION ACCEPTED.",
+    "ACCESSING RAISA PERSONNEL ARCHIVE..."
 
-        statusLines.forEach((line, index) => {
-
-            if (progress >= thresholds[index]) {
-
-                line.parentElement.classList.add("complete");
-
-                const value =
-                    line.parentElement.querySelector(".status-value");
-
-                value.textContent = "OK";
-
-            }
-
-        });
-
-    }
+];
 
 
-    function completeBoot() {
-
-        connectionStatus.textContent = "ARCHIVE READY";
-
-        connectionStatus.classList.add("connected");
-
-        enterButton.classList.add("visible");
-
-    }
+let messageIndex = 0;
 
 
-    /* ========================================================
-       ENTER ARCHIVE
-    ======================================================== */
+function typeBootMessage() {
 
-    enterButton.addEventListener("click", () => {
-
-        bootScreen.classList.add("closing");
+    if (messageIndex >= bootMessages.length) {
 
         setTimeout(() => {
 
-            bootScreen.style.display = "none";
+            bootScreen.classList.add("hidden");
+            application.classList.add("visible");
 
-            archive.classList.remove("hidden");
+        }, 600);
 
-        }, 650);
-
-    });
-
-
-    /* ========================================================
-       NAVIGATION
-    ======================================================== */
-
-    const navigationButtons =
-        document.querySelectorAll(".nav-button");
-
-    const sections =
-        document.querySelectorAll(".page-section");
-
-
-    navigationButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            const target =
-                button.dataset.section;
-
-            openSection(target);
-
-        });
-
-    });
-
-
-    function openSection(target) {
-
-        navigationButtons.forEach(button => {
-
-            button.classList.toggle(
-                "active",
-                button.dataset.section === target
-            );
-
-        });
-
-
-        sections.forEach(section => {
-
-            section.classList.toggle(
-                "active-section",
-                section.id === target
-            );
-
-        });
-
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        return;
 
     }
 
 
-    /* ========================================================
-       QUICK NAVIGATION CARDS
-    ======================================================== */
+    const line = document.createElement("div");
 
-    const quickCards =
-        document.querySelectorAll(".quick-card");
+    line.textContent =
+        bootMessages[messageIndex];
+
+    terminalOutput.appendChild(line);
+
+    messageIndex++;
+
+    setTimeout(
+        typeBootMessage,
+        90
+    );
+
+}
 
 
-    quickCards.forEach(card => {
+setTimeout(
+    typeBootMessage,
+    500
+);
 
-        card.addEventListener("click", () => {
 
-            const target =
-                card.dataset.sectionTarget;
+/* ========================= */
+/* PAGE NAVIGATION */
+/* ========================= */
 
-            openSection(target);
+const navButtons =
+    document.querySelectorAll(
+        "[data-page]"
+    );
 
-        });
+
+const pages =
+    document.querySelectorAll(
+        ".page"
+    );
+
+
+function openPage(pageName) {
+
+    pages.forEach(page => {
+
+        page.classList.remove(
+            "active-page"
+        );
 
     });
 
 
-    /* ========================================================
-       REDACTION HOVER EFFECT
-    ======================================================== */
-
-    const redactions =
-        document.querySelectorAll(".redacted");
+    const target =
+        document.getElementById(
+            pageName
+        );
 
 
-    redactions.forEach(redaction => {
+    if (target) {
 
-        redaction.addEventListener("mouseenter", () => {
+        target.classList.add(
+            "active-page"
+        );
 
-            redaction.style.filter =
-                "blur(2px)";
-
-        });
+    }
 
 
-        redaction.addEventListener("mouseleave", () => {
+    navButtons.forEach(button => {
 
-            redaction.style.filter =
-                "blur(0.4px)";
+        button.classList.remove(
+            "active"
+        );
 
-        });
+        if (
+            button.dataset.page ===
+            pageName
+        ) {
+
+            button.classList.add(
+                "active"
+            );
+
+        }
 
     });
 
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* ========================= */
+/* NAV BUTTONS */
+/* ========================= */
+
+navButtons.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            openPage(
+                button.dataset.page
+            );
+
+        }
+    );
 
 });
+
+
+/* ========================= */
+/* KEYBOARD NAVIGATION */
+/* ========================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            openPage("home");
+
+        }
+
+    }
+);
